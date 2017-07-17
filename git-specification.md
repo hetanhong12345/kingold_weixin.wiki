@@ -117,6 +117,6 @@ git commit -m 'merge conflict'
 ```bash
 git push origin <branch_name>
 ```
-
+**拉取，合并，提交一定要指定分支**
 
 [更多git 操作](https://git-scm.com/book/zh/v1)
