@@ -149,6 +149,28 @@ git commit -m 'merge conflict'
 git push origin <branch_name>
 
 ```
-**拉取，合并，提交一定要指定分支**
+**拉取、合并、推送一定要指定分支**
+
+```bash
+git pull origin dev
+git merge origin/dev --no-commit
+git merge master --no-commit
+git push origin dev
+
+```
+
 
 [更多git 操作](https://git-scm.com/book/zh/v1)
+
+
+**本地只能拉取、合并远程同名分支或者本地其他分支** 
+* 比如当前分支 是dev分支 ，则只可以拉取合并 origin/dev分支 ，或者本地master分支等
+* 推送也是如此
+
+** 一定要在本地将冲突解决完，才可以执行push 操作**
+** master和test分支不可修改代码 ，只可以执行合并、推送操作**
+** master分支对应生产环境，代码可随时上线。 test对应测试环境，要发布测试环境的代码先往test分支合并**
+** 如有紧急情况，可从master检出分支进行修改 ，测试验证无误后，再合并到master分支上线 **
+** 每个开发者拥有个人分支，用于开发各自功能 **
+
+
