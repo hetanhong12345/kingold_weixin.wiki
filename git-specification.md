@@ -6,22 +6,40 @@ git init
 ```
 * 检出仓库   
 ```bash
-git clone git@10.10.10.6:kingold_app/kingold_vue.git
+git clone ssh://hetanhong@op.ipalfish.com:29418/palfish_front
 ```
 * 添加与提交   
 
 ```bash
-# 添加文件
+# 添加单个文件
 git add filename
 
 # 添加多个文件
 git add file1 file2
+# 添加所有vue文件
+git add *.vue
 # 添加文件夹
 git add folder/
+
+
 # 添加全部
-git add .
+git add .  
+git add -A
 # 提交到本地仓库 
 git commit -m "commit text info"
+
+```
+* 删除文件
+
+```bash 
+
+# 从git库中删除文件
+git rm file 
+git rm file  -f
+
+# 从git的索引库中移除
+
+git rm --cache file
 
 ```
 * 暂存修改   
@@ -49,9 +67,11 @@ git fetch
 git fetch origin <branch_name>
 
 # 合并远程分支
-git merge origin/<branch_name> -m "merge origin into branch"
+git merge origin/<branch_name> --no-commit
+git commit -m "merge origin into branch"
 # 合并本地分支
- git merge <branch_name> -m "merge branchA into branch"
+ git merge <branch_name> --no-commit
+ git commit -m "merge branchA into branch"
 ```
 * 切换/新建分支   
 ```bash
@@ -79,11 +99,16 @@ git push origin :<branch_name>
 * 查看提交历史   
 
 ```bash
+
 git log
+
 ```
 * 回退到某次提交
+
 ```bash
+
 git reset --hard <commit_version>
+
 ```
 
 ### 提交代码流程
@@ -97,15 +122,20 @@ git add .
 ```bash
 git commit -m 'commit info'
 ```
-* 拉取远程分支   
+* 拉取远程分支 
+  
 ```bash
 git fetch origin <branch_name>
-或者
+# 或者
 git fetch
+
 ```
 * 如果远程分支有更新，则合并更新,并提交合并信息   
+
 ```bash
-git merge origin/<branch_name> -m 'megre origin branch'
+git merge origin/<branch_name> --no-commit
+git commit -m 'megre origin branch'
+
 ```
 * 如果合并产生了冲突，则解决冲突。
 * 解决完冲突后，提交合并信息.   
@@ -115,7 +145,9 @@ git commit -m 'merge conflict'
 ```
 * 将合并结果推送到远程分支   
 ```bash
+
 git push origin <branch_name>
+
 ```
 **拉取，合并，提交一定要指定分支**
 
